@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Подключение шрифта SangBleu Sunrise */
+        @font-face {
+            font-family: 'SangBleu Sunrise';
+            src: url('fonts/sangbleusunrise-regular.woff2') format('woff2'),
+                 url('fonts/sangbleusunrise-regular.woff') format('woff'),
+                 url('fonts/sangbleusunrise-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SangBleu Sunrise', 'Cormorant Garamond', Georgia, serif;
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Экран входа */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .login-box {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .login-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .login-input {
+            width: 100%;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 14px 18px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 0.2em;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        .login-input::placeholder {
+            letter-spacing: normal;
+            color: #555;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #ffffff;
+            border: none;
+            color: #000;
+            padding: 14px 32px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #ddd;
+        }
+
+        .login-error {
+            color: #ff6b6b;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* Админ панель */
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #222;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .back-link, .logout-link {
+            color: #888;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .back-link:hover, .logout-link:hover {
+            color: #fff;
+        }
+
+        .logout-link {
+            color: #ff6b6b;
+        }
+
+        .section {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #fff;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: #ffffff;
+            border: none;
+            color: #000;
+            padding: 14px 32px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #ddd;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #333;
+            color: #888;
+        }
+
+        .btn-secondary:hover {
+            border-color: #555;
+            color: #fff;
+            background: transparent;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .success-message {
+            background: #0a2a0a;
+            border: 1px solid #1a4a1a;
+            color: #4a4;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #666;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: #555;
+            color: #aaa;
+        }
+
+        .tab-btn.active {
+            border-color: #fff;
+            color: #fff;
+            background: #111;
+        }
+
+        .prompt-panel {
+            display: none;
+        }
+
+        .prompt-panel.active {
+            display: block;
+        }
+
+        .api-key-wrapper {
+            position: relative;
+        }
+
+        .toggle-visibility {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .toggle-visibility:hover {
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Экран входа -->
+        <div class="login-screen" id="loginScreen">
+            <div class="login-box">
+                <h1 class="login-title">🔒 Вход</h1>
+                <p class="login-subtitle">Введите пароль администратора</p>
+                <input type="password" id="passwordInput" class="login-input" placeholder="Пароль" autofocus>
+                <button class="login-btn" id="loginBtn">Войти</button>
+                <p class="login-error" id="loginError">Неверный пароль</p>
+            </div>
+        </div>
+
+        <!-- Админ панель -->
+        <div class="admin-panel" id="adminPanel">
+            <header class="header">
+                <h1>⚙️ Админ-панель</h1>
+                <div class="header-links">
+                    <a href="index.html" class="back-link">← К чату</a>
+                    <span class="logout-link" id="logoutBtn">Выйти</span>
+                </div>
+            </header>
+
+            <div class="success-message" id="successMsg">
+                ✓ Настройки сохранены!
+            </div>
+
+            <!-- Название -->
+            <div class="section">
+                <h2 class="section-title">Название приложения</h2>
+                <div class="form-group">
+                    <label>Логотип / Заголовок</label>
+                    <input type="text" id="appName" placeholder="NEXUS AI">
+                </div>
+            </div>
+
+            <!-- API -->
+            <div class="section">
+                <h2 class="section-title">API настройки</h2>
+                <div class="form-group">
+                    <label>OpenAI API Key</label>
+                    <div class="api-key-wrapper">
+                        <input type="password" id="apiKey" placeholder="sk-...">
+                        <button class="toggle-visibility" id="toggleApiKey">👁</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Модель</label>
+                    <input type="text" id="model" placeholder="gpt-4o">
+                </div>
+            </div>
+
+            <!-- Пароль админки -->
+            <div class="section">
+                <h2 class="section-title">Безопасность</h2>
+                <div class="form-group">
+                    <label>Пароль админ-панели</label>
+                    <input type="password" id="adminPassword" placeholder="Введите новый пароль">
+                </div>
+            </div>
+
+            <!-- Промты -->
+            <div class="section">
+                <h2 class="section-title">Системные промты</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-prompt="audit">Аудит звонка</button>
+                    <button class="tab-btn" data-prompt="sentiment">Анализ сентиментов</button>
+                    <button class="tab-btn" data-prompt="knowledge">База знаний</button>
+                </div>
+
+                <div class="prompt-panel active" id="panel-audit">
+                    <div class="form-group">
+                        <label>Промт для режима "Аудит звонка"</label>
+                        <textarea id="promptAudit" placeholder="Введите системный промт..."></textarea>
+                    </div>
+                </div>
+
+                <div class="prompt-panel" id="panel-sentiment">
+                    <div class="form-group">
+                        <label>Промт для режима "Анализ сентиментов"</label>
+                        <textarea id="promptSentiment" placeholder="Введите системный промт..."></textarea>
+                    </div>
+                </div>
+
+                <div class="prompt-panel" id="panel-knowledge">
+                    <div class="form-group">
+                        <label>Промт для режима "База знаний"</label>
+                        <textarea id="promptKnowledge" placeholder="Введите системный промт..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="actions">
+                <button class="btn" id="saveBtn">Сохранить настройки</button>
+                <button class="btn btn-secondary" id="resetBtn">Сбросить к дефолту</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // ============================================
+        // АВТОРИЗАЦИЯ
+        // ============================================
+        
+        const ADMIN_PASSWORD_KEY = 'nexusAdminPassword';
+        const DEFAULT_PASSWORD = 'admin';
+        const SESSION_KEY = 'nexusAdminSession';
+
+        function getAdminPassword() {
+            return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_PASSWORD;
+        }
+
+        function isLoggedIn() {
+            return sessionStorage.getItem(SESSION_KEY) === 'true';
+        }
+
+        function login(password) {
+            if (password === getAdminPassword()) {
+                sessionStorage.setItem(SESSION_KEY, 'true');
+                return true;
+            }
+            return false;
+        }
+
+        function logout() {
+            sessionStorage.removeItem(SESSION_KEY);
+            showLoginScreen();
+        }
+
+        function showLoginScreen() {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('adminPanel').classList.remove('show');
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordInput').focus();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminPanel').classList.add('show');
+            loadSettings();
+        }
+
+        // ============================================
+        // DOM ЭЛЕМЕНТЫ
+        // ============================================
+        
+        const loginScreen = document.getElementById('loginScreen');
+        const adminPanel = document.getElementById('adminPanel');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        const appNameInput = document.getElementById('appName');
+        const apiKeyInput = document.getElementById('apiKey');
+        const modelInput = document.getElementById('model');
+        const adminPasswordInput = document.getElementById('adminPassword');
+        const promptAuditInput = document.getElementById('promptAudit');
+        const promptSentimentInput = document.getElementById('promptSentiment');
+        const promptKnowledgeInput = document.getElementById('promptKnowledge');
+        const saveBtn = document.getElementById('saveBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const successMsg = document.getElementById('successMsg');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const toggleApiKey = document.getElementById('toggleApiKey');
+
+        // ============================================
+        // ОБРАБОТЧИКИ ВХОДА
+        // ============================================
+
+        loginBtn.addEventListener('click', handleLogin);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+        logoutBtn.addEventListener('click', logout);
+
+        function handleLogin() {
+            const password = passwordInput.value;
+            if (login(password)) {
+                loginError.classList.remove('show');
+                showAdminPanel();
+            } else {
+                loginError.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        // ============================================
+        // TOGGLE API KEY VISIBILITY
+        // ============================================
+
+        toggleApiKey.addEventListener('click', () => {
+            if (apiKeyInput.type === 'password') {
+                apiKeyInput.type = 'text';
+                toggleApiKey.textContent = '🙈';
+            } else {
+                apiKeyInput.type = 'password';
+                toggleApiKey.textContent = '👁';
+            }
+        });
+
+        // ============================================
+        // НАСТРОЙКИ
+        // ============================================
+
+        function loadSettings() {
+            const saved = localStorage.getItem('nexusSettings');
+
+            if (saved) {
+                try {
+                    const settings = JSON.parse(saved);
+                    appNameInput.value = settings.appName || DEFAULT_CONFIG.APP_NAME;
+                    apiKeyInput.value = settings.apiKey || DEFAULT_CONFIG.API_KEY;
+                    modelInput.value = settings.model || DEFAULT_CONFIG.MODEL;
+                    promptAuditInput.value = settings.prompts?.audit || DEFAULT_CONFIG.PROMPTS.audit;
+                    promptSentimentInput.value = settings.prompts?.sentiment || DEFAULT_CONFIG.PROMPTS.sentiment;
+                    promptKnowledgeInput.value = settings.prompts?.knowledge || DEFAULT_CONFIG.PROMPTS.knowledge;
+                } catch (e) {
+                    console.error('Failed to parse settings:', e);
+                    localStorage.removeItem('nexusSettings');
+                    loadSettings();
+                    return;
+                }
+            } else {
+                appNameInput.value = DEFAULT_CONFIG.APP_NAME;
+                apiKeyInput.value = DEFAULT_CONFIG.API_KEY;
+                modelInput.value = DEFAULT_CONFIG.MODEL;
+                promptAuditInput.value = DEFAULT_CONFIG.PROMPTS.audit;
+                promptSentimentInput.value = DEFAULT_CONFIG.PROMPTS.sentiment;
+                promptKnowledgeInput.value = DEFAULT_CONFIG.PROMPTS.knowledge;
+            }
+
+            // Пароль не показываем, только placeholder
+            adminPasswordInput.value = '';
+            adminPasswordInput.placeholder = '••••••••';
+        }
+
+        function saveSettings() {
+            const settings = {
+                appName: appNameInput.value,
+                apiKey: apiKeyInput.value,
+                model: modelInput.value,
+                prompts: {
+                    audit: promptAuditInput.value,
+                    sentiment: promptSentimentInput.value,
+                    knowledge: promptKnowledgeInput.value
+                }
+            };
+
+            localStorage.setItem('nexusSettings', JSON.stringify(settings));
+            
+            // Сохраняем пароль если изменён
+            if (adminPasswordInput.value.trim()) {
+                localStorage.setItem(ADMIN_PASSWORD_KEY, adminPasswordInput.value.trim());
+                adminPasswordInput.value = '';
+                adminPasswordInput.placeholder = '••••••••';
+            }
+            
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        function resetSettings() {
+            if (confirm('Сбросить все настройки к значениям по умолчанию?')) {
+                localStorage.removeItem('nexusSettings');
+                localStorage.removeItem(ADMIN_PASSWORD_KEY);
+                loadSettings();
+                successMsg.textContent = '✓ Настройки сброшены!';
+                successMsg.classList.add('show');
+                setTimeout(() => {
+                    successMsg.textContent = '✓ Настройки сохранены!';
+                    successMsg.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Переключение вкладок
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.prompt-panel').forEach(p => p.classList.remove('active'));
+                document.getElementById('panel-' + btn.dataset.prompt).classList.add('active');
+            });
+        });
+
+        // События
+        saveBtn.addEventListener('click', saveSettings);
+        resetBtn.addEventListener('click', resetSettings);
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+        
+        if (isLoggedIn()) {
+            showAdminPanel();
+        } else {
+            showLoginScreen();
+        }
+    </script>
+</body>
+</html>

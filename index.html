@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo" id="appLogo">NEXUS AI</h1>
+            <a href="admin.html" class="admin-link" title="Настройки">⚙️</a>
+        </header>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="audit">Аудит звонка</button>
+            <button class="tab" data-tab="sentiment">Анализ сентиментов</button>
+            <button class="tab" data-tab="knowledge">База знаний</button>
+        </nav>
+
+        <!-- Chat Area -->
+        <main class="chat-container">
+            <div class="messages" id="messages">
+                <div class="welcome-message">
+                    Выберите режим и начните диалог
+                </div>
+            </div>
+
+            <!-- Превью прикрепленных файлов -->
+            <div class="attachments-preview" id="attachmentsPreview"></div>
+
+            <div class="input-area">
+                <!-- Скрытый input для файлов -->
+                <input type="file" id="fileInput" multiple accept="image/*,.txt,.json,.csv,.md,.log,.xml,.html,.js,.py" hidden>
+                
+                <!-- Кнопка прикрепления -->
+                <button class="attach-btn" id="attachBtn" title="Прикрепить файл">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <textarea 
+                    id="userInput" 
+                    placeholder="Введите сообщение..."
+                    rows="1"
+                ></textarea>
+                <button id="sendBtn" class="send-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

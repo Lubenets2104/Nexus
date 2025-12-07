@@ -1,0 +1,9 @@
+@font-face {
+	font-family: 'SangBleuSunrise-Regular';
+	src: url('../fonts/sangbleusunrise-regular.eot'); /* IE 9 Compatibility Mode */
+	src: url('../fonts/sangbleusunrise-regular.eot?#iefix') format('embedded-opentype'), /* IE < 9 */
+		url('../fonts/sangbleusunrise-regular.woff2') format('woff2'), /* Super Modern Browsers */
+		url('../fonts/sangbleusunrise-regular.woff') format('woff'), /* Firefox >= 3.6, any other modern browser */
+		url('../fonts/sangbleusunrise-regular.ttf') format('truetype'), /* Safari, Android, iOS */
+		url('../fonts/sangbleusunrise-regular.svg#sangbleusunrise-regular') format('svg'); /* Chrome < 4, Legacy iOS */
+}
